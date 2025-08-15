@@ -1,0 +1,84 @@
+server:
+  port: 8080 #??????
+spring:
+  application:
+    name: mall-admin #??????
+  datasource:
+    url: jdbc:mysql://localhost:3306/mall_tiny?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  servlet:
+    multipart:
+      enabled: true #? ?????
+      max-file-size: 10MB # ?????????10M
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER
+  data:
+    redis:
+      host: localhost # Redis?????
+      database: 0 # Redis?????????0?
+      port: 6379 # Redis???????
+      password: # Redis?????????????
+
+mybatis:
+  mapper-locations:
+    - classpath:dao/*.xml
+    - classpath*:com/**/mapper/*.xml
+
+minio:
+  endpoint: http://localhost:9000 # MinIO??????
+  bucketName: mall # ?????
+  accessKey: minioadmin # ???key
+  secretKey: minioadmin # ?????
+
+# ???redis key
+redis:
+  key:
+    prefix:
+      authCode: "portal:authCode:"
+    expire:
+      authCode: 120 # ???????
+
+# ???jwt key
+jwt:
+  tokenHeader: Authorization # JWT??????
+  secret: mySecret # JWT????????
+  expiration: 604800 # JWT??????(60*60*24)
+  tokenHead: Bearer  # JWT???????
+
+secure:
+  ignored:
+    urls: # ???????
+      - /swagger-ui/
+      - /swagger-resources/**
+      - /**/v2/api-docs
+      - /**/*.html
+      - /**/*.js
+      - /**/*.css
+      - /**/*.png
+      - /favicon.ico
+      - /actuator/**
+      - /druid/**
+      - /admin/**
+      - /esProduct/**
+      - /member/readHistory/**
+      - /order/**
+      - /minio/**
+      - /sso/**
+
+springdoc:
+  swagger-ui:
+    # ??Swagger UI??
+    path: /swagger-ui.html
+    # ??Swagger UI??
+    enabled: true
+  api-docs:
+    # ??api-docs??
+    path: /v3/api-docs
+    # ??api-docs
+    enabled: true
+  group-configs:
+    - group: 'mall-admin'
+      packages-to-scan: com.perry.macro.controller
+  default-flat-param-object: false
